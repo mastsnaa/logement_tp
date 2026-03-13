@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: api-housing
+    ports:
+      - "8000:8000"
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: streamlit-housing
+    ports:
+      - "8501:8501"
+    environment:
+      # IMPORTANT : depuis le conteneur streamlit, l'API est accessible via le nom de service "api"
+      API_URL: "http://api:8000/predict"
+    depends_on:
+      - api
